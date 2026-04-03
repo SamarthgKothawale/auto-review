@@ -1,0 +1,171 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShreePapd Mobile Shoppe</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+      
+        body {
+        font-family: Arial;
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        }
+
+        .app {
+            width: 100%;
+            max-width: 360px;
+            background: white;
+            border-radius: 25px;
+            margin: 40px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .header {
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+        .stars {
+        color: #fbbc04;
+        font-size: 30px;
+        font-weight: bold;
+        }
+
+        textarea {
+            width: 90%;
+            height: 100px;
+            border-radius: 12px;
+            border: 3px solid #ccc;
+            padding: 10px;
+            font-size: 17px;
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .secondary {
+            background: #e0e0e0;
+        }
+        p{
+            font-family:'Times New Roman', Times, serif ;
+            font-weight:bolder;
+        }
+          h1{
+            text-align: center;
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+          }
+
+        .footer {
+            font-size: 12px;
+            color: gray;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body > 
+    
+<h1>Shripad Mobiles </h1>
+<div class="app">
+
+
+    <div class="header">
+        📱 Shripad Mobiles
+    </div>
+
+    <div class="content">
+
+        <div class="stars">★ ★ ★ ★ ★</div>
+
+        <p>Give your REVIEW</p>
+
+        <textarea id="reviewText"></textarea>
+
+        <button class="primary" onclick="quickReview()">🚀 Submit Review</button>
+
+        <button class="secondary" onclick="generateReview()">🔄 Change Review</button>
+
+        <div class="footer">
+            Tap submit → Paste → Done ✅
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const reviews = [
+    "Amazing service! Friendly staff and best prices.",
+    "Very good mobile shop. Highly recommended!",
+    "Best place for mobiles and accessories!",
+    "Quick service and genuine products.",
+    "Excellent experience! Will visit again.",
+    "Affordable prices and helpful staff.",
+    "One of the best shops in Pune!",
+    "Great service and fast response.",
+    " kind and best staff ever.",
+    "The owner gave us the best product in least price"
+];
+
+function generateReview() {
+    let randomIndex = Math.floor(Math.random() * reviews.length);
+    document.getElementById("reviewText").value = reviews[randomIndex];
+}
+
+window.onload = generateReview;
+
+
+function quickReview() {
+
+    generateReview();
+
+    let text = document.getElementById("reviewText");
+
+    text.select();
+    document.execCommand("copy");
+
+    alert("!! Now going to Google.!!");
+
+    window.open("https://g.page/r/CRRKvpKriOy8ECk/review", "_blank");
+}
+</script>
+
+</body>
+</html>
+
+
